@@ -40,8 +40,6 @@
 
     <div class="mountain mountain-back"></div>
 
-    <div class="mountain mountain-back"></div>
-
     <div class="mountain mountain-front"></div>
 
     <div class="horizon"></div>
@@ -57,11 +55,25 @@
 
 <header class="site-header">
 
+
     <nav class="navigation">
 
         <a href="#home" class="logo">LR.</a>
 
-        <div class="nav-links">
+        <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <div class="nav-links" id="primary-navigation">
 
             <a href="#domains">Domains</a>
 
@@ -72,6 +84,7 @@
         </div>
 
     </nav>
+
 
 </header>
 

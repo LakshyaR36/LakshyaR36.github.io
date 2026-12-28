@@ -519,6 +519,130 @@ main,
     will-change: opacity;
 }
 
+
+
+/* =========================================
+   MOBILE NAVIGATION — FIXED
+========================================= */
+
+@media (max-width: 640px) {
+
+    .site-header {
+        padding: 12px 6%;
+    }
+
+    .navigation {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 30;
+
+        width: 44px;
+        height: 44px;
+
+        border: 1px solid var(--border);
+        border-radius: 10px;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        width: 19px;
+        height: 2px;
+
+        background: white;
+        border-radius: 4px;
+
+        transition: 0.3s ease;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+
+        padding: 10px;
+
+        background: rgba(12, 15, 29, 0.97);
+
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-8px);
+
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0.25s ease;
+
+        z-index: 25;
+    }
+
+    .site-header.menu-open .nav-links {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px 15px;
+
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    /* Hamburger to X */
+
+    .site-header.menu-open .menu-toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .site-header.menu-open .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .site-header.menu-open .menu-toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+}
+
+
+
 /* =========================================
    10. TECHNOLOGY ARSENAL
 ========================================= */
@@ -1247,6 +1371,314 @@ main,
     .tech-icon:active,
     .tech-icon:hover img {
         transform: none !important;
+    }
+
+}
+
+/* =========================================
+   18. GLOBAL ACCESSIBILITY
+========================================= */
+
+/* Visible keyboard focus */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 5px;
+}
+
+/* Better anchor positioning */
+
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Prevent long content from breaking layouts */
+
+.tech-card,
+.domain-card,
+.knowledge-row {
+    min-width: 0;
+}
+
+
+/* =========================================
+   19. MOBILE NAVIGATION
+========================================= */
+
+/* Hidden on desktop */
+
+.menu-toggle {
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    cursor: pointer;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 19px;
+    height: 2px;
+
+    background: white;
+    border-radius: 4px;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/* Mobile breakpoint */
+
+@media (max-width: 640px) {
+
+    .site-header {
+        padding: 12px 6%;
+    }
+
+    .navigation {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+
+        padding: 10px;
+
+        background: rgba(12, 15, 29, 0.96);
+
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+
+        transform: translateY(-8px);
+
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    .site-header.menu-open .nav-links {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        padding: 13px 15px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    /* Hamburger transforms into an X */
+
+    .site-header.menu-open .menu-toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .site-header.menu-open .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .site-header.menu-open .menu-toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+}
+
+
+/* =========================================
+   20. MOBILE HERO REFINEMENT
+========================================= */
+
+@media (max-width: 640px) {
+
+    .hero {
+        min-height: 100svh;
+        padding: 120px 7% 90px;
+        align-items: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .eyebrow {
+        font-size: 0.64rem;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4.5rem);
+        letter-spacing: -2.5px;
+        line-height: 1.08;
+    }
+
+    .hero-description {
+        max-width: 95%;
+        font-size: 0.95rem;
+    }
+
+    .explore-link {
+        font-size: 0.7rem;
+        letter-spacing: 1.4px;
+    }
+
+    .sun {
+        width: clamp(130px, 38vw, 190px);
+        left: 53%;
+        top: 15%;
+    }
+
+    .mountain-back {
+        height: 39%;
+    }
+
+    .mountain-front {
+        height: 29%;
+    }
+
+}
+
+
+/* =========================================
+   21. TABLET REFINEMENT
+========================================= */
+
+@media (min-width: 641px) and (max-width: 1024px) {
+
+    .hero {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    .hero h1 {
+        font-size: clamp(4rem, 8vw, 5.5rem);
+    }
+
+    .content-section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .domain-grid,
+    .tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .knowledge-row {
+        grid-template-columns: minmax(190px, 0.8fr) 1.5fr;
+        gap: 25px;
+    }
+
+}
+
+
+/* =========================================
+   22. SMALL SCREEN REFINEMENT
+========================================= */
+
+@media (max-width: 420px) {
+
+    .content-section {
+        padding: 75px 6%;
+    }
+
+    .content-section h2 {
+        font-size: 2rem;
+        letter-spacing: -1px;
+    }
+
+    .tech-card {
+        padding: 23px 19px;
+    }
+
+    .domain-card {
+        padding: 24px 20px;
+    }
+
+    .tech-icon-row {
+        gap: 9px;
+    }
+
+    .tech-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .tech-icon img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .knowledge-tags span {
+        padding: 6px 9px;
+        font-size: 0.68rem;
+    }
+
+}
+
+
+/* =========================================
+   23. REDUCED MOTION REFINEMENT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 
 }

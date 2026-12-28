@@ -464,5 +464,120 @@ if ("IntersectionObserver" in window) {
         navigationObserver.observe(section);
 
     });
-
 }
+
+/* =========================================
+   10. MOBILE NAVIGATION ENGINE
+========================================= */
+
+(() => {
+
+    const header = document.querySelector(".site-header");
+    const toggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    // Verify that required elements exist.
+
+    if (!header || !toggle) {
+        console.error(
+            "Mobile navigation: header or toggle button not found."
+        );
+        return;
+    }
+
+
+    // Control the menu's open/closed state.
+
+    function setMenuState(isOpen) {
+
+        header.classList.toggle("menu-open", isOpen);
+
+        toggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+        );
+
+    }
+
+
+    // Handle hamburger button clicks.
+
+    toggle.addEventListener("click", () => {
+
+        const isCurrentlyOpen =
+            header.classList.contains("menu-open");
+
+        setMenuState(!isCurrentlyOpen);
+
+    });
+
+
+    // Close menu after selecting a navigation link.
+
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            setMenuState(false);
+
+        });
+
+    });
+
+
+    // Close menu using Escape.
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            header.classList.contains("menu-open")
+        ) {
+
+            setMenuState(false);
+            toggle.focus();
+
+        }
+
+    });
+
+
+    // Close menu when clicking outside.
+
+    document.addEventListener("click", event => {
+
+        if (
+            header.classList.contains("menu-open") &&
+            !header.contains(event.target)
+        ) {
+
+            setMenuState(false);
+
+        }
+
+    });
+
+
+    // Reset when switching to desktop.
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 640) {
+
+            setMenuState(false);
+
+        }
+
+    });
+
+
+    console.log("Mobile navigation initialized successfully.");
+
+})();
