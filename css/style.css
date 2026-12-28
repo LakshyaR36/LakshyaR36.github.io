@@ -963,3 +963,128 @@ main,
 .nav-links a.is-active {
     color: var(--accent-orange);
 }
+
+/* =========================================
+   16. PARALLAX ENGINE
+========================================= */
+
+/* Atmospheric glow behind the landscape */
+
+.atmosphere-glow {
+    position: absolute;
+    inset: -10%;
+    z-index: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 68% 42%,
+            rgba(255, 178, 126, 0.55) 0%,
+            rgba(214, 111, 115, 0.20) 35%,
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse at 18% 70%,
+            rgba(135, 112, 190, 0.16),
+            transparent 65%
+        );
+
+    opacity: var(--glow-opacity, 0.85);
+
+    transform:
+        translate3d(0, var(--glow-shift, 0px), 0)
+        scale(var(--glow-scale, 1));
+
+    filter: blur(12px);
+
+    will-change: transform, opacity;
+
+    transition: opacity 0.15s linear;
+}
+
+
+/* =========================================
+   MOUNTAIN DEPTH LAYERS
+========================================= */
+
+/* Establish depth ordering */
+
+.sun {
+    z-index: 1;
+}
+
+.mountain-back {
+    z-index: 2;
+
+    transform: translate3d(
+        0,
+        var(--mountain-back-shift, 0px),
+        0
+    );
+
+    will-change: transform;
+}
+
+.horizon {
+    z-index: 3;
+}
+
+.mountain-front {
+    z-index: 4;
+
+    transform: translate3d(
+        0,
+        var(--mountain-front-shift, 0px),
+        0
+    );
+
+    will-change: transform;
+}
+
+.stars {
+    z-index: 5;
+}
+
+
+/* =========================================
+   ATMOSPHERIC STAR MOVEMENT
+========================================= */
+
+.stars {
+    animation: star-drift 65s linear infinite;
+}
+
+@keyframes star-drift {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 320px 260px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+/* Respect visitors who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sun,
+    .mountain-back,
+    .mountain-front,
+    .atmosphere-glow {
+        transform: none !important;
+    }
+
+    .stars {
+        animation: none;
+    }
+
+}

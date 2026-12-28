@@ -12,33 +12,27 @@ const siteHeader = document.querySelector(".site-header");
 const palettes = [
     {
         stop: 0,
-
         top: [23, 27, 55],
         middle: [72, 48, 82],
         horizon: [243, 154, 100],
-
         back: [70, 51, 77],
         front: [24, 27, 48]
     },
 
     {
         stop: 0.55,
-
         top: [29, 20, 48],
         middle: [63, 42, 70],
         horizon: [125, 72, 100],
-
         back: [48, 38, 62],
         front: [19, 22, 40]
     },
 
     {
         stop: 1,
-
         top: [5, 7, 19],
         middle: [8, 14, 31],
         horizon: [17, 24, 43],
-
         back: [18, 23, 40],
         front: [8, 12, 24]
     }
@@ -48,8 +42,6 @@ const palettes = [
 /* =========================================
    02. COLOUR INTERPOLATION
 ========================================= */
-
-// Mix two RGB colours based on a percentage.
 
 function interpolateColor(start, end, amount) {
 
@@ -64,8 +56,6 @@ function interpolateColor(start, end, amount) {
     return `rgb(${result.join(", ")})`;
 }
 
-
-// Find the appropriate colour for the current scroll.
 
 function getPaletteColor(property, progress) {
 
@@ -118,7 +108,7 @@ function updateSunset() {
     );
 
 
-    // Activate glass navigation when scrolling.
+    // Activate glass navigation.
 
     siteHeader?.classList.toggle(
         "is-scrolled",
@@ -126,7 +116,7 @@ function updateSunset() {
     );
 
 
-    // Update the atmosphere.
+    // Update sky colours.
 
     root.style.setProperty(
         "--sky-top",
@@ -157,6 +147,59 @@ function updateSunset() {
     );
 
 
+    /* =====================================
+       04. PARALLAX & ATMOSPHERIC CONTROLS
+    ====================================== */
+
+    // Distant mountains move slowly.
+
+    root.style.setProperty(
+        "--mountain-back-shift",
+        `${-progress * 35}px`
+    );
+
+
+    // Foreground mountains move faster.
+
+    root.style.setProperty(
+        "--mountain-front-shift",
+        `${-progress * 75}px`
+    );
+
+
+    // Atmospheric glow gradually fades.
+
+    const glowOpacity = Math.max(
+        0.15,
+        0.85 - progress * 0.7
+    );
+
+    root.style.setProperty(
+        "--glow-opacity",
+        glowOpacity
+    );
+
+
+    // Atmospheric light shifts subtly.
+
+    root.style.setProperty(
+        "--glow-shift",
+        `${-progress * 22}px`
+    );
+
+
+    // Glow becomes more diffused towards night.
+
+    root.style.setProperty(
+        "--glow-scale",
+        1 + progress * 0.12
+    );
+
+
+    /* =====================================
+       05. SUN MOVEMENT
+    ====================================== */
+
     // Move the sun downwards.
 
     root.style.setProperty(
@@ -165,12 +208,15 @@ function updateSunset() {
     );
 
 
-    // Gradually shrink and fade the sun.
+    // Gradually shrink the sun.
 
     root.style.setProperty(
         "--sun-scale",
         1 - progress * 0.25
     );
+
+
+    // Fade the sun.
 
     root.style.setProperty(
         "--sun-opacity",
@@ -178,7 +224,9 @@ function updateSunset() {
     );
 
 
-    // Stars appear as darkness approaches.
+    /* =====================================
+       06. NIGHT SKY & STARS
+    ====================================== */
 
     const starsOpacity = Math.min(
         1,
@@ -189,16 +237,16 @@ function updateSunset() {
         "--stars-opacity",
         starsOpacity
     );
+
 }
 
 
 /* =========================================
-   04. PERFORMANCE OPTIMISATION
+   07. PERFORMANCE OPTIMISATION
 ========================================= */
 
-// Avoid performing multiple updates in one frame.
-
 let animationPending = false;
+
 
 function requestSunsetUpdate() {
 
@@ -210,15 +258,16 @@ function requestSunsetUpdate() {
 
     requestAnimationFrame(() => {
 
-        animationPending = false;
-
         updateSunset();
 
+        animationPending = false;
+
     });
+
 }
 
 
-// Listen for scrolling and window resizing.
+// Listen for scrolling.
 
 window.addEventListener(
     "scroll",
@@ -226,22 +275,23 @@ window.addEventListener(
     { passive: true }
 );
 
+
+// Listen for viewport resizing.
+
 window.addEventListener(
     "resize",
     requestSunsetUpdate
 );
 
 
-// Set the initial appearance.
+// Initialise the visual environment.
 
 updateSunset();
 
 
 /* =========================================
-   05. SCROLL REVEAL ENGINE
+   08. SCROLL REVEAL ENGINE
 ========================================= */
-
-// Select the elements we want to animate.
 
 const revealElements = document.querySelectorAll(
     ".section-label, " +
@@ -253,8 +303,6 @@ const revealElements = document.querySelectorAll(
 );
 
 
-// Check browser capabilities and user preferences.
-
 const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
@@ -263,16 +311,14 @@ const supportsIntersectionObserver =
     "IntersectionObserver" in window;
 
 
-// Animate only when supported and appropriate.
-
 if (!prefersReducedMotion && supportsIntersectionObserver) {
 
-    // Enable the initial hidden CSS state.
+    // Enable hidden initial states.
 
     document.documentElement.classList.add("js-enabled");
 
 
-    // Add reveal attributes and staggered delays.
+    // Prepare reveal elements.
 
     revealElements.forEach((element) => {
 
@@ -304,7 +350,7 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
     });
 
 
-    // Create the observer.
+    // Observe elements entering the viewport.
 
     const revealObserver = new IntersectionObserver(
 
@@ -314,11 +360,7 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
 
                 if (entry.isIntersecting) {
 
-                    // Reveal the element.
-
                     entry.target.classList.add("is-visible");
-
-                    // Stop observing once revealed.
 
                     observer.unobserve(entry.target);
 
@@ -336,8 +378,6 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
     );
 
 
-    // Observe each selected element.
-
     revealElements.forEach((element) => {
 
         revealObserver.observe(element);
@@ -348,12 +388,13 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
 
 
 /* =========================================
-   06. ACTIVE NAVIGATION TRACKING
+   09. ACTIVE NAVIGATION TRACKING
 ========================================= */
 
 const navigationLinks = document.querySelectorAll(
     ".nav-links a"
 );
+
 
 const navigationSections = Array.from(navigationLinks)
     .map(link => {
