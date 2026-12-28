@@ -1,0 +1,520 @@
+
+/* =========================================
+   01. GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --background: #090b16;
+    --surface: #111526;
+    --surface-light: #191e31;
+
+    --text-primary: #f5f2f0;
+    --text-secondary: #aaa9b8;
+
+    --accent-orange: #ffad75;
+    --accent-purple: #bd9aff;
+
+    --border: rgba(255, 255, 255, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: "Inter", "Segoe UI", sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    padding: 25px 8%;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-orange);
+}
+
+
+/* =========================================
+   03. HERO / SUNSET SCENE
+========================================= */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 120px 10% 100px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #171b37 0%,
+            #483052 38%,
+            #c45c58 70%,
+            #f39a64 100%
+        );
+}
+
+.sunset-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Glowing sun */
+
+.sun {
+    position: absolute;
+    width: clamp(160px, 23vw, 300px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    left: 68%;
+    top: 23%;
+
+    background:
+        radial-gradient(
+            circle at 40% 35%,
+            #fff4cb,
+            #ffc17e 42%,
+            #f17d64 75%,
+            #dc6b69
+        );
+
+    box-shadow:
+        0 0 70px rgba(255, 171, 111, 0.35),
+        0 0 150px rgba(246, 120, 104, 0.25);
+}
+
+/* Distant mountain silhouette */
+
+.mountain {
+    position: absolute;
+    width: 110%;
+    left: -5%;
+    bottom: 0;
+}
+
+.mountain-back {
+    height: 48%;
+    z-index: 1;
+
+    background: #46334d;
+
+    clip-path: polygon(
+        0 70%,
+        12% 38%,
+        23% 65%,
+        37% 15%,
+        52% 63%,
+        68% 28%,
+        81% 63%,
+        93% 35%,
+        100% 65%,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* Foreground mountain */
+
+.mountain-front {
+    height: 35%;
+    z-index: 3;
+
+    background: linear-gradient(
+        135deg,
+        #181b30,
+        #101426
+    );
+
+    clip-path: polygon(
+        0 45%,
+        15% 65%,
+        31% 28%,
+        48% 67%,
+        65% 20%,
+        78% 62%,
+        92% 30%,
+        100% 45%,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* Bottom atmospheric gradient */
+
+.horizon {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 22%;
+    z-index: 2;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(18, 20, 39, 0.65)
+    );
+}
+
+
+/* =========================================
+   04. HERO CONTENT
+========================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 850px;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--accent-orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    margin-top: 25px;
+
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    font-weight: 750;
+
+    color: #fff9f5;
+}
+
+.hero-description {
+    max-width: 570px;
+    margin-top: 28px;
+
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.explore-link {
+    display: inline-block;
+    margin-top: 40px;
+    padding-bottom: 8px;
+
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+
+    border-bottom: 1px solid var(--accent-orange);
+    transition: 0.3s ease;
+}
+
+.explore-link:hover {
+    color: var(--accent-orange);
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   05. CONTENT SECTIONS
+========================================= */
+
+.content-section {
+    position: relative;
+    padding: 120px 10%;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--accent-purple);
+}
+
+.content-section h2 {
+    margin-top: 15px;
+    margin-bottom: 45px;
+
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+
+/* =========================================
+   06. DOMAIN CARDS
+========================================= */
+
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.domain-card {
+    padding: 35px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.015)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease;
+}
+
+.domain-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(255, 173, 117, 0.5);
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 173, 117, 0.10),
+        rgba(255, 255, 255, 0.025)
+    );
+}
+
+.domain-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #fff5ee;
+}
+
+.domain-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   07. FOOTER
+========================================= */
+
+.site-footer {
+    padding: 45px 10%;
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.site-footer p + p {
+    margin-top: 8px;
+    opacity: 0.6;
+}
+
+
+/* =========================================
+   08. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 20px 6%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    .hero {
+        padding: 120px 7% 100px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .sun {
+        left: 55%;
+        top: 20%;
+        opacity: 0.8;
+    }
+
+    .content-section {
+        padding: 85px 7%;
+    }
+
+    .domain-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .domain-card {
+        padding: 27px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 0.68rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+}
+
+/* =========================================
+   09. GLOBAL SUNSET BACKGROUND
+========================================= */
+
+.sunset-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        var(--sky-top, #171b37),
+        var(--sky-middle, #483052) 48%,
+        var(--sky-horizon, #f39a64)
+    );
+}
+
+/* Keep website content above the background */
+
+.site-header,
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.site-header {
+    z-index: 20;
+}
+
+.hero {
+    background: transparent;
+}
+
+/* Animated Sun */
+
+.sun {
+    transform:
+        translateY(var(--sun-shift, 0px))
+        scale(var(--sun-scale, 1));
+
+    opacity: var(--sun-opacity, 1);
+
+    will-change: transform, opacity;
+}
+
+/* Dynamic Mountain Colours */
+
+.mountain-back {
+    background: var(
+        --mountain-back-color,
+        #46334d
+    );
+}
+
+.mountain-front {
+    background: linear-gradient(
+        135deg,
+        var(--mountain-front-color, #181b30),
+        #101426
+    );
+}
+
+/* Stars */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    opacity: var(--stars-opacity, 0);
+
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(1.5px 1.5px at 25% 45%, white 99%, transparent),
+        radial-gradient(1px 1px at 40% 15%, white 99%, transparent),
+        radial-gradient(1.5px 1.5px at 55% 35%, white 99%, transparent),
+        radial-gradient(1px 1px at 70% 18%, white 99%, transparent),
+        radial-gradient(1.5px 1.5px at 85% 42%, white 99%, transparent),
+        radial-gradient(1px 1px at 92% 12%, white 99%, transparent);
+
+    background-size: 320px 260px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        transparent 75%
+    );
+
+    will-change: opacity;
+}

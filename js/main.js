@@ -1,0 +1,220 @@
+
+// =========================================
+// 01. SUNSET ENGINE
+// =========================================
+
+const root = document.documentElement;
+
+
+// Each palette represents a stage of the day.
+
+const palettes = [
+    {
+        stop: 0,
+
+        top: [23, 27, 55],
+        middle: [72, 48, 82],
+        horizon: [243, 154, 100],
+
+        back: [70, 51, 77],
+        front: [24, 27, 48]
+    },
+
+    {
+        stop: 0.55,
+
+        top: [29, 20, 48],
+        middle: [63, 42, 70],
+        horizon: [125, 72, 100],
+
+        back: [48, 38, 62],
+        front: [19, 22, 40]
+    },
+
+    {
+        stop: 1,
+
+        top: [5, 7, 19],
+        middle: [8, 14, 31],
+        horizon: [17, 24, 43],
+
+        back: [18, 23, 40],
+        front: [8, 12, 24]
+    }
+];
+
+
+// =========================================
+// 02. COLOUR INTERPOLATION
+// =========================================
+
+// Mix two RGB colours based on a percentage.
+
+function interpolateColor(start, end, amount) {
+
+    const result = start.map((channel, index) => {
+
+        return Math.round(
+            channel + (end[index] - channel) * amount
+        );
+
+    });
+
+    return `rgb(${result.join(", ")})`;
+}
+
+
+// Find the appropriate colour for the current scroll.
+
+function getPaletteColor(property, progress) {
+
+    let start = palettes[0];
+    let end = palettes[palettes.length - 1];
+
+    for (let i = 1; i < palettes.length; i++) {
+
+        if (progress <= palettes[i].stop) {
+
+            start = palettes[i - 1];
+            end = palettes[i];
+
+            break;
+        }
+    }
+
+    const amount =
+        (progress - start.stop) /
+        (end.stop - start.stop);
+
+    return interpolateColor(
+        start[property],
+        end[property],
+        amount
+    );
+}
+
+
+// =========================================
+// 03. SCROLL PROGRESS
+// =========================================
+
+function updateSunset() {
+
+    const maximumScroll =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress = maximumScroll > 0
+        ? Math.min(1, Math.max(0, window.scrollY / maximumScroll))
+        : 0;
+
+
+    // Update the atmosphere.
+
+    root.style.setProperty(
+        "--sky-top",
+        getPaletteColor("top", progress)
+    );
+
+    root.style.setProperty(
+        "--sky-middle",
+        getPaletteColor("middle", progress)
+    );
+
+    root.style.setProperty(
+        "--sky-horizon",
+        getPaletteColor("horizon", progress)
+    );
+
+
+    // Update mountain colours.
+
+    root.style.setProperty(
+        "--mountain-back-color",
+        getPaletteColor("back", progress)
+    );
+
+    root.style.setProperty(
+        "--mountain-front-color",
+        getPaletteColor("front", progress)
+    );
+
+
+    // Move the sun downwards.
+
+    root.style.setProperty(
+        "--sun-shift",
+        `${progress * window.innerHeight * 0.72}px`
+    );
+
+
+    // Gradually shrink and fade the sun.
+
+    root.style.setProperty(
+        "--sun-scale",
+        1 - progress * 0.25
+    );
+
+    root.style.setProperty(
+        "--sun-opacity",
+        Math.max(0, 1 - progress * 1.25)
+    );
+
+
+    // Stars appear as darkness approaches.
+
+    const starsOpacity = Math.min(
+        1,
+        Math.max(0, (progress - 0.28) / 0.48)
+    );
+
+    root.style.setProperty(
+        "--stars-opacity",
+        starsOpacity
+    );
+}
+
+
+// =========================================
+// 04. PERFORMANCE
+// =========================================
+
+// Avoid performing multiple updates in one frame.
+
+let animationPending = false;
+
+function requestSunsetUpdate() {
+
+    if (animationPending) {
+        return;
+    }
+
+    animationPending = true;
+
+    requestAnimationFrame(() => {
+
+        updateSunset();
+
+        animationPending = false;
+
+    });
+}
+
+
+// Listen for scrolling and window resizing.
+
+window.addEventListener(
+    "scroll",
+    requestSunsetUpdate,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    requestSunsetUpdate
+);
+
+
+// Set the initial appearance.
+
+updateSunset();
