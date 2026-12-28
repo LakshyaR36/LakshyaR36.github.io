@@ -648,3 +648,170 @@ main,
     }
 
 }
+
+/* =========================================
+   11. KNOWLEDGE MAP
+========================================= */
+
+.knowledge-section {
+    padding-bottom: 150px;
+}
+
+.knowledge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.knowledge-row {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.8fr) 1.5fr;
+    gap: 45px;
+
+    padding: 38px 25px;
+
+    border-bottom: 1px solid var(--border);
+
+    transition:
+        background 0.3s ease,
+        padding 0.3s ease;
+}
+
+.knowledge-row:hover {
+    background: rgba(255, 255, 255, 0.025);
+    padding-left: 35px;
+}
+
+
+/* Number and heading */
+
+.knowledge-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.knowledge-number {
+    color: var(--accent-orange);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-top: 5px;
+}
+
+.knowledge-heading h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: #f5f2f0;
+}
+
+.knowledge-subtitle {
+    display: block;
+    margin-top: 9px;
+
+    color: var(--accent-purple);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* Description and topic tags */
+
+.knowledge-content > p {
+    max-width: 600px;
+    margin-bottom: 20px;
+
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.knowledge-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.knowledge-tags span {
+    padding: 7px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    color: #d5d3df;
+    font-size: 0.75rem;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.knowledge-tags span:hover {
+    background: rgba(189, 154, 255, 0.10);
+    border-color: var(--accent-purple);
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* Exploration frontier */
+
+.exploration-row {
+    background: linear-gradient(
+        100deg,
+        rgba(189, 154, 255, 0.045),
+        transparent 70%
+    );
+}
+
+.exploration-row .knowledge-number {
+    color: var(--accent-purple);
+}
+
+.exploration-note {
+    display: inline-block;
+    margin-top: 20px;
+
+    color: var(--accent-orange);
+    font-size: 0.75rem;
+    letter-spacing: 0.3px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .knowledge-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 30px 15px;
+    }
+
+    .knowledge-row:hover {
+        padding-left: 20px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .knowledge-heading {
+        gap: 12px;
+    }
+
+    .knowledge-heading h3 {
+        font-size: 1rem;
+    }
+
+    .knowledge-tags span {
+        font-size: 0.7rem;
+    }
+
+}
