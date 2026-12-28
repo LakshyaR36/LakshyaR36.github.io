@@ -218,3 +218,114 @@ window.addEventListener(
 // Set the initial appearance.
 
 updateSunset();
+
+// =========================================
+// 05. SCROLL REVEAL ENGINE
+// =========================================
+
+
+// Select the elements we want to animate.
+
+const revealElements = document.querySelectorAll(
+    ".section-label, " +
+    ".content-section h2, " +
+    ".section-intro, " +
+    ".domain-card, " +
+    ".tech-card, " +
+    ".knowledge-row"
+);
+
+
+// Check browser capabilities and user preferences.
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const supportsIntersectionObserver =
+    "IntersectionObserver" in window;
+
+
+// Animate only when supported and appropriate.
+
+if (!prefersReducedMotion && supportsIntersectionObserver) {
+
+    // Enable the initial hidden CSS state.
+
+    document.documentElement.classList.add("js-enabled");
+
+
+    // Add reveal attributes and staggered delays.
+
+    revealElements.forEach((element) => {
+
+        element.setAttribute("data-reveal", "");
+
+        const isCard = element.matches(
+            ".domain-card, .tech-card, .knowledge-row"
+        );
+
+        if (isCard) {
+
+            const siblings = Array.from(
+                element.parentElement.children
+            ).filter((item) =>
+                item.matches(
+                    ".domain-card, .tech-card, .knowledge-row"
+                )
+            );
+
+            const index = siblings.indexOf(element);
+
+            element.style.setProperty(
+                "--reveal-delay",
+                `${index * 100}ms`
+            );
+
+        }
+
+    });
+
+
+    // Create the observer.
+
+    const revealObserver = new IntersectionObserver(
+
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    // Reveal the element.
+
+                    entry.target.classList.add("is-visible");
+
+                    // Stop observing once revealed.
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12,
+
+            rootMargin: "0px 0px -40px 0px"
+        }
+
+    );
+
+
+    // Observe each selected element.
+
+    revealElements.forEach((element) => {
+
+        revealObserver.observe(element);
+
+    });
+
+}
