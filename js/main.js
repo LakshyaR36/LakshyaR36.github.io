@@ -1,9 +1,10 @@
 
-// =========================================
-// 01. SUNSET ENGINE
-// =========================================
+/* =========================================
+   01. SUNSET ENGINE
+========================================= */
 
 const root = document.documentElement;
+const siteHeader = document.querySelector(".site-header");
 
 
 // Each palette represents a stage of the day.
@@ -44,9 +45,9 @@ const palettes = [
 ];
 
 
-// =========================================
-// 02. COLOUR INTERPOLATION
-// =========================================
+/* =========================================
+   02. COLOUR INTERPOLATION
+========================================= */
 
 // Mix two RGB colours based on a percentage.
 
@@ -94,9 +95,9 @@ function getPaletteColor(property, progress) {
 }
 
 
-// =========================================
-// 03. SCROLL PROGRESS
-// =========================================
+/* =========================================
+   03. SCROLL PROGRESS & SUNSET
+========================================= */
 
 function updateSunset() {
 
@@ -107,6 +108,22 @@ function updateSunset() {
     const progress = maximumScroll > 0
         ? Math.min(1, Math.max(0, window.scrollY / maximumScroll))
         : 0;
+
+
+    // Update page reading progress.
+
+    root.style.setProperty(
+        "--page-progress",
+        progress
+    );
+
+
+    // Activate glass navigation when scrolling.
+
+    siteHeader?.classList.toggle(
+        "is-scrolled",
+        window.scrollY > 24
+    );
 
 
     // Update the atmosphere.
@@ -175,9 +192,9 @@ function updateSunset() {
 }
 
 
-// =========================================
-// 04. PERFORMANCE
-// =========================================
+/* =========================================
+   04. PERFORMANCE OPTIMISATION
+========================================= */
 
 // Avoid performing multiple updates in one frame.
 
@@ -193,9 +210,9 @@ function requestSunsetUpdate() {
 
     requestAnimationFrame(() => {
 
-        updateSunset();
-
         animationPending = false;
+
+        updateSunset();
 
     });
 }
@@ -219,10 +236,10 @@ window.addEventListener(
 
 updateSunset();
 
-// =========================================
-// 05. SCROLL REVEAL ENGINE
-// =========================================
 
+/* =========================================
+   05. SCROLL REVEAL ENGINE
+========================================= */
 
 // Select the elements we want to animate.
 
@@ -313,7 +330,6 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
 
         {
             threshold: 0.12,
-
             rootMargin: "0px 0px -40px 0px"
         }
 
@@ -325,6 +341,86 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
     revealElements.forEach((element) => {
 
         revealObserver.observe(element);
+
+    });
+
+}
+
+
+/* =========================================
+   06. ACTIVE NAVIGATION TRACKING
+========================================= */
+
+const navigationLinks = document.querySelectorAll(
+    ".nav-links a"
+);
+
+const navigationSections = Array.from(navigationLinks)
+    .map(link => {
+
+        return document.querySelector(
+            link.getAttribute("href")
+        );
+
+    })
+    .filter(Boolean);
+
+
+if ("IntersectionObserver" in window) {
+
+    const navigationObserver = new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                navigationLinks.forEach(link => {
+
+                    const isActive =
+                        link.getAttribute("href") ===
+                        `#${entry.target.id}`;
+
+                    link.classList.toggle(
+                        "is-active",
+                        isActive
+                    );
+
+                    if (isActive) {
+
+                        link.setAttribute(
+                            "aria-current",
+                            "location"
+                        );
+
+                    } else {
+
+                        link.removeAttribute(
+                            "aria-current"
+                        );
+
+                    }
+
+                });
+
+            });
+
+        },
+
+        {
+            rootMargin: "-35% 0px -55% 0px",
+            threshold: 0
+        }
+
+    );
+
+
+    navigationSections.forEach(section => {
+
+        navigationObserver.observe(section);
 
     });
 
