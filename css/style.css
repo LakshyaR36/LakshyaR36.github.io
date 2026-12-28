@@ -518,3 +518,133 @@ main,
 
     will-change: opacity;
 }
+
+/* =========================================
+   10. TECHNOLOGY ARSENAL
+========================================= */
+
+.section-intro {
+    max-width: 650px;
+    margin-top: -25px;
+    margin-bottom: 45px;
+    color: var(--text-secondary);
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tech-card {
+    position: relative;
+    padding: 32px;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.tech-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--accent-orange),
+        var(--accent-purple)
+    );
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(189, 154, 255, 0.35);
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.tech-card:hover::before {
+    transform: scaleX(1);
+}
+
+.tech-number {
+    display: block;
+    margin-bottom: 20px;
+
+    color: var(--accent-purple);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.tech-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.tech-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech-tag {
+    display: inline-block;
+    padding: 7px 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    color: #e6e1f0;
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+.tech-tag:hover {
+    color: #fff;
+    border-color: var(--accent-orange);
+    background: rgba(255, 173, 117, 0.10);
+    transform: translateY(-2px);
+}
+
+.learning-card {
+    border-style: dashed;
+    border-color: rgba(189, 154, 255, 0.3);
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-card {
+        padding: 25px;
+    }
+
+}
