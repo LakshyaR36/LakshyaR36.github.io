@@ -1,0 +1,366 @@
+
+/* =========================================
+   01. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090b16;
+    color: #f5f2f0;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+
+/* =========================================
+   02. LAB CONTAINER
+========================================= */
+
+.lab-page {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+}
+
+
+/* =========================================
+   03. FIXED THREE.JS CANVAS
+========================================= */
+
+#scene-container {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   04. ATMOSPHERIC OVERLAY
+========================================= */
+
+.lab-page::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(9, 11, 22, 0.65),
+        rgba(9, 11, 22, 0.12) 75%
+    );
+}
+
+
+/* =========================================
+   05. HERO SECTION
+========================================= */
+
+.lab-overlay {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 10%;
+
+    pointer-events: none;
+}
+
+.lab-overlay a {
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   06. NAVIGATION
+========================================= */
+
+.back-link {
+    position: absolute;
+    top: 40px;
+    left: 10%;
+
+    color: #ffad75;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   07. HERO TYPOGRAPHY
+========================================= */
+
+.lab-eyebrow {
+    color: #ffad75;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.lab-overlay h1 {
+    margin-top: 25px;
+
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1;
+    letter-spacing: -5px;
+
+    color: #fff8f2;
+}
+
+.lab-description {
+    max-width: 500px;
+    margin-top: 28px;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   08. RENDERER STATUS
+========================================= */
+
+.renderer-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 45px;
+
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #ffad75;
+
+    box-shadow: 0 0 12px #ffad75;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   09. SCROLL SECTIONS
+========================================= */
+
+.scroll-section {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+
+    padding: clamp(5rem, 10vw, 10rem);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.section-inner {
+    width: 100%;
+    max-width: 760px;
+}
+
+
+/* =========================================
+   10. SECTION TYPOGRAPHY
+========================================= */
+
+.section-index {
+    color: #ffad75;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.scroll-section h2 {
+    max-width: 750px;
+
+    margin-top: 24px;
+
+    color: #fff8f2;
+
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.scroll-section p {
+    max-width: 580px;
+
+    margin-top: 24px;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   11. SECTION COMPOSITIONS
+========================================= */
+
+.scroll-section--twilight {
+    justify-content: flex-end;
+}
+
+.scroll-section--night {
+    justify-content: flex-start;
+}
+
+.scroll-section--midnight {
+    min-height: 110vh;
+    min-height: 110svh;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    padding-bottom: 15vh;
+}
+
+
+/* =========================================
+   12. FIXED FOOTER
+========================================= */
+
+.lab-footer {
+    position: fixed;
+    bottom: 30px;
+    right: 6%;
+
+    z-index: 3;
+    pointer-events: none;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+
+    .lab-overlay {
+        padding: 8%;
+    }
+
+    .back-link {
+        top: 25px;
+        left: 8%;
+    }
+
+    .lab-overlay h1 {
+        font-size: clamp(3rem, 12vw, 4.5rem);
+        letter-spacing: -2px;
+    }
+
+    .lab-description {
+        font-size: 0.9rem;
+    }
+
+    .lab-eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+    }
+
+    .scroll-section {
+        padding: 8%;
+    }
+
+    .scroll-section h2 {
+        font-size: clamp(2.6rem, 11vw, 4rem);
+        letter-spacing: -2px;
+    }
+
+    .scroll-section p {
+        font-size: 0.92rem;
+    }
+
+    .lab-footer {
+        bottom: 16px;
+        right: 5%;
+
+        font-size: 0.52rem;
+    }
+
+}
+
+
+/* =========================================
+   14. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+}
