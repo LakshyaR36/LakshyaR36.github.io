@@ -527,6 +527,46 @@ const cameraEndPosition = new THREE.Vector3(
     8.5
 );
 
+// =========================================
+// CURVED CAMERA TRAJECTORY
+// =========================================
+
+// =========================================
+// CURVED CINEMATIC CAMERA TRAJECTORY
+// =========================================
+
+// =========================================
+// CURVED CINEMATIC CAMERA TRAJECTORY
+// =========================================
+
+const cameraPath = new THREE.CatmullRomCurve3([
+
+    // Starting position.
+
+    cameraStartPosition,
+
+    // Begin a more noticeable rightward sweep.
+
+    new THREE.Vector3(
+        1.4,
+        4.25,
+        11
+    ),
+
+    // Widest point of the arc.
+
+    new THREE.Vector3(
+        2.5,
+        3.95,
+        9.5
+    ),
+
+    // Return towards the ending position.
+
+    cameraEndPosition
+
+], false, "centripetal");
+
 
 // Starting point the camera looks at.
 
@@ -2652,10 +2692,11 @@ function updateSunsetFromScroll() {
 
     // Move camera smoothly between its two positions.
 
-    camera.position.lerpVectors(
-        cameraStartPosition,
-        cameraEndPosition,
-        easedProgress
+    // Follow the curved camera trajectory.
+
+    cameraPath.getPointAt(
+        easedProgress,
+        camera.position
     );
 
 
