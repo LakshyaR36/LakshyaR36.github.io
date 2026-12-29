@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090b16">
+
+    <title>3D Sunset Lab | Lakshya</title>
+
+    <link rel="stylesheet" href="css/3d-lab.css">
+
+    <!-- Three.js module imports -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" src="js/3d-lab.js"></script>
+
+</head>
+
+<body>
+
+<main class="lab-page">
+
+    <!-- WebGL canvas mounts here -->
+    <div id="scene-container"
+         aria-label="Interactive 3D sunset environment">
+    </div>
+
+    <!-- Interface overlay -->
+    <section class="lab-overlay">
+
+        <a href="index.html" class="back-link">
+            ← BACK TO PORTFOLIO
+        </a>
+
+        <p class="lab-eyebrow">
+            THREE.JS · WEBGL · REAL-TIME GRAPHICS
+        </p>
+
+        <h1>
+            Beyond<br>
+            the 2D horizon.
+        </h1>
+
+        <p class="lab-description">
+            Exploring procedural environments,
+            physically based materials and
+            cinematic real-time rendering.
+        </p>
+
+        <div class="renderer-status">
+            <span class="status-indicator"></span>
+            <span id="renderer-status">
+                    Initialising rendering engine...
+                </span>
+        </div>
+
+    </section>
+
+    <div class="lab-footer">
+        MILESTONE 11 / 3D RENDERING FOUNDATION
+    </div>
+
+</main>
+
+</body>
+</html>
