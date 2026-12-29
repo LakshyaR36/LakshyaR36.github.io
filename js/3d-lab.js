@@ -496,6 +496,8 @@ const starField = createStarField();
    04. CREATE THE CAMERA
 ========================================= */
 
+// Create the actual camera first.
+
 const camera = new THREE.PerspectiveCamera(
     45,
     container.clientWidth / container.clientHeight,
@@ -503,9 +505,57 @@ const camera = new THREE.PerspectiveCamera(
     200
 );
 
-camera.position.set(0, 4.5, 12);
 
-camera.lookAt(0, 1, -2);
+// =========================================
+// CAMERA CHOREOGRAPHY — MILESTONE 16
+// =========================================
+
+// Starting camera position: sunset.
+
+const cameraStartPosition = new THREE.Vector3(
+    0,
+    4.5,
+    12
+);
+
+
+// Ending camera position: midnight.
+
+const cameraEndPosition = new THREE.Vector3(
+    0,
+    3.7,
+    8.5
+);
+
+
+// Starting point the camera looks at.
+
+const cameraStartTarget = new THREE.Vector3(
+    0,
+    1,
+    -2
+);
+
+
+// Ending point the camera looks at.
+
+const cameraEndTarget = new THREE.Vector3(
+    0,
+    0.65,
+    -1.5
+);
+
+
+// Reusable target vector.
+
+const currentCameraTarget = new THREE.Vector3();
+
+
+// Initialise camera.
+
+camera.position.copy(cameraStartPosition);
+
+camera.lookAt(cameraStartTarget);
 
 
 /* =========================================
@@ -2596,6 +2646,31 @@ function updateSunsetFromScroll() {
 
     const easedProgress = smoothStep(progress);
 
+    // =========================================
+    // SCROLL-DRIVEN CAMERA MOVEMENT
+    // =========================================
+
+    // Move camera smoothly between its two positions.
+
+    camera.position.lerpVectors(
+        cameraStartPosition,
+        cameraEndPosition,
+        easedProgress
+    );
+
+
+    // Move the point the camera looks at.
+
+    currentCameraTarget.lerpVectors(
+        cameraStartTarget,
+        cameraEndTarget,
+        easedProgress
+    );
+
+
+    // Orient camera towards the moving target.
+
+    camera.lookAt(currentCameraTarget);
     // Update the complete atmospheric environment.
 
     updateAtmosphere(easedProgress);
@@ -2636,7 +2711,7 @@ function updateSunsetFromScroll() {
     );
     // Water becomes slightly calmer at night.
 
-   
+
 
     // =====================================
     // 02. MOVE THE SUN
