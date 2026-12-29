@@ -496,21 +496,31 @@ const starField = createStarField();
    04. CREATE THE CAMERA
 ========================================= */
 
-// Create the actual camera first.
-
 const camera = new THREE.PerspectiveCamera(
     45,
     container.clientWidth / container.clientHeight,
     0.1,
     200
 );
-
-
 // =========================================
-// CAMERA CHOREOGRAPHY — MILESTONE 16
+// CINEMATIC FIELD OF VIEW
 // =========================================
 
-// Starting camera position: sunset.
+const cameraStartFov = camera.fov;
+
+const cameraEndFov = 38;
+
+// =========================================
+// CINEMATIC CAMERA ROLL
+// =========================================
+
+const cameraStartRoll = 0;
+
+const cameraEndRoll = THREE.MathUtils.degToRad(-0.6);
+
+// =========================================
+// CAMERA START AND END POSITIONS
+// =========================================
 
 const cameraStartPosition = new THREE.Vector3(
     0,
@@ -518,57 +528,33 @@ const cameraStartPosition = new THREE.Vector3(
     12
 );
 
-
-// Ending camera position: midnight.
-
 const cameraEndPosition = new THREE.Vector3(
     1.0,
     3.7,
     8.5
 );
 
+
 // =========================================
 // CURVED CAMERA TRAJECTORY
 // =========================================
 
-// =========================================
-// CURVED CINEMATIC CAMERA TRAJECTORY
-// =========================================
-
-// =========================================
-// CURVED CINEMATIC CAMERA TRAJECTORY
-// =========================================
-
 const cameraPath = new THREE.CatmullRomCurve3([
-
-    // Starting position.
 
     cameraStartPosition,
 
-    // Begin a more noticeable rightward sweep.
+    new THREE.Vector3(1.4, 4.25, 11),
 
-    new THREE.Vector3(
-        1.4,
-        4.25,
-        11
-    ),
-
-    // Widest point of the arc.
-
-    new THREE.Vector3(
-        2.5,
-        3.95,
-        9.5
-    ),
-
-    // Return towards the ending position.
+    new THREE.Vector3(2.5, 3.95, 9.5),
 
     cameraEndPosition
 
 ], false, "centripetal");
 
 
-// Starting point the camera looks at.
+// =========================================
+// CAMERA LOOK-AT TARGETS
+// =========================================
 
 const cameraStartTarget = new THREE.Vector3(
     0,
@@ -576,22 +562,35 @@ const cameraStartTarget = new THREE.Vector3(
     -2
 );
 
-
-// Ending point the camera looks at.
-
 const cameraEndTarget = new THREE.Vector3(
     0.4,
     0.65,
     -1.5
 );
 
-
-// Reusable target vector.
-
 const currentCameraTarget = new THREE.Vector3();
 
 
-// Initialise camera.
+// =========================================
+// DYNAMIC CAMERA FRAMING
+// =========================================
+
+const cameraTargetPath = new THREE.CatmullRomCurve3([
+
+    cameraStartTarget,
+
+    new THREE.Vector3(0.5, 0.95, -2),
+
+    new THREE.Vector3(1.0, 0.8, -1.8),
+
+    cameraEndTarget
+
+], false, "centripetal");
+
+
+// =========================================
+// INITIALISE CAMERA
+// =========================================
 
 camera.position.copy(cameraStartPosition);
 
@@ -2702,18 +2701,47 @@ function updateSunsetFromScroll() {
 
     // Move the point the camera looks at.
 
-    currentCameraTarget.lerpVectors(
-        cameraStartTarget,
-        cameraEndTarget,
-        easedProgress
+    // Follow the curved camera target trajectory.
+
+    cameraTargetPath.getPointAt(
+        easedProgress,
+        currentCameraTarget
     );
 
 
     // Orient camera towards the moving target.
 
     camera.lookAt(currentCameraTarget);
-    // Update the complete atmospheric environment.
 
+    // =========================================
+    // SCROLL-DRIVEN CAMERA ROLL
+    // =========================================
+
+    const cameraRoll = THREE.MathUtils.lerp(
+        cameraStartRoll,
+        cameraEndRoll,
+        easedProgress
+    );
+
+    // Apply roll around the camera's local Z axis.
+
+    camera.rotateZ(cameraRoll);
+    // Update the complete atmospheric environment.
+    // =========================================
+    // SCROLL-DRIVEN FIELD OF VIEW
+    // =========================================
+
+    // Gradually narrow the camera's field of view.
+
+    camera.fov = THREE.MathUtils.lerp(
+        cameraStartFov,
+        cameraEndFov,
+        easedProgress
+    );
+
+    // Recalculate the camera projection.
+
+    camera.updateProjectionMatrix();
     updateAtmosphere(easedProgress);
     // Update procedural stars.
 
