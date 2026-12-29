@@ -522,7 +522,7 @@ const cameraStartPosition = new THREE.Vector3(
 // Ending camera position: midnight.
 
 const cameraEndPosition = new THREE.Vector3(
-    0,
+    1.0,
     3.7,
     8.5
 );
@@ -540,7 +540,7 @@ const cameraStartTarget = new THREE.Vector3(
 // Ending point the camera looks at.
 
 const cameraEndTarget = new THREE.Vector3(
-    0,
+    0.4,
     0.65,
     -1.5
 );
