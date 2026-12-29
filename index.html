@@ -63,6 +63,17 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- Three.js import map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" src="js/3d-lab.js"></script>
     <!-- JavaScript -->
     <script src="js/main.js" defer></script>
 
@@ -94,6 +105,8 @@
     <div class="horizon"></div>
 
     <div class="stars"></div>
+
+    <div id="scene-container" class="three-scene-canvas"></div>
 
 </div>
 
@@ -127,6 +140,10 @@
             <a href="#domains">Domains</a>
 
             <a href="#technology">Technology</a>
+
+            <a href="#projects">Projects</a>
+
+            <a href="#about">About</a>
 
             <a href="#knowledge">Knowledge</a>
 
@@ -597,10 +614,284 @@
 
     </section>
 
+    <!-- =====================================
+     03 / SELECTED PROJECTS
+====================================== -->
+
+    <section class="content-section projects-section" id="projects">
+
+        <p class="section-label">
+            03 / SELECTED WORK
+        </p>
+
+        <h2>Projects & Engineering</h2>
+
+        <p class="section-intro">
+            Engineering practical systems through
+            software architecture, problem-solving
+            and hands-on development.
+        </p>
+
+
+        <div class="project-grid">
+
+            <!-- PROJECT 01: RELAY -->
+
+            <article class="project-card">
+
+                <div class="project-card-header">
+
+                <span class="project-number">
+                    01 / BACKEND ENGINEERING
+                </span>
+
+                    <span class="project-status">
+                    REAL-TIME SYSTEM
+                </span>
+
+                </div>
+
+
+                <h3>Relay</h3>
+
+                <p class="project-subtitle">
+                    Real-Time Messaging Backend
+                </p>
+
+
+                <p class="project-description">
+                    A real-time messaging backend engineered
+                    using Java and Spring Boot. The system
+                    combines secure authentication, real-time
+                    communication through WebSockets and STOMP,
+                    persistent message storage using PostgreSQL,
+                    and Redis-based online/offline presence
+                    management.
+                </p>
+
+
+                <!-- TECHNOLOGIES -->
+
+                <div class="project-tags">
+
+                    <span>Java 17</span>
+                    <span>Spring Boot</span>
+                    <span>Spring Security</span>
+                    <span>Hibernate / JPA</span>
+                    <span>REST APIs</span>
+                    <span>JWT</span>
+                    <span>BCrypt</span>
+                    <span>PostgreSQL</span>
+                    <span>Redis</span>
+                    <span>WebSockets</span>
+                    <span>STOMP</span>
+                    <span>Docker</span>
+                    <span>Docker Compose</span>
+
+                </div>
+
+
+                <!-- EXPANDABLE DETAILS -->
+
+                <details class="project-details">
+
+                    <summary>
+                        Explore technical details
+                        <span aria-hidden="true">+</span>
+                    </summary>
+
+
+                    <div class="project-details-content">
+
+                        <h4>Architecture & Engineering</h4>
+
+                        <ul>
+
+                            <li>
+                                REST APIs for application operations
+                                and authentication.
+                            </li>
+
+                            <li>
+                                JWT-based authentication and
+                                authorization.
+                            </li>
+
+                            <li>
+                                Password hashing using BCrypt.
+                            </li>
+
+                            <li>
+                                Real-time messaging using
+                                WebSockets and STOMP.
+                            </li>
+
+                            <li>
+                                PostgreSQL for persistent
+                                message and application data.
+                            </li>
+
+                            <li>
+                                Redis-based online/offline
+                                presence management.
+                            </li>
+
+                            <li>
+                                Containerized development
+                                environment using Docker Compose.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </details>
+
+
+                <!-- PROJECT FOOTER -->
+
+                <div class="project-card-footer">
+
+                    <span>JAVA · BACKEND · REAL-TIME SYSTEMS</span>
+
+                    <a
+                            class="project-repo-link"
+                            href="https://github.com/LakshyaR36/real-time-chat-backend"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                    >
+                        View Repository <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
 
 
 
     <!-- KNOWLEDGE SECTION -->
+
+    <!-- =====================================
+     04 / ABOUT ME
+====================================== -->
+
+    <section class="content-section about-section" id="about">
+
+        <p class="section-label">
+            04 / ABOUT
+        </p>
+
+        <h2>Curiosity, Built Into Engineering.</h2>
+
+        <p class="section-intro">
+            A little about my background, what I build
+            and the ideas that drive my exploration
+            of computer science.
+        </p>
+
+
+        <div class="about-grid">
+
+            <!-- INTRODUCTION -->
+
+            <article class="about-card about-introduction">
+
+            <span class="about-card-label">
+                THE ENGINEER
+            </span>
+
+                <h3>Building beyond the surface.</h3>
+
+                <p>
+                    I'm a Computer Science and Engineering
+                    undergraduate specialising in Artificial
+                    Intelligence and Machine Learning.
+                </p>
+
+                <p>
+                    My interests span backend engineering,
+                    distributed systems, algorithms,
+                    deep learning and the theoretical
+                    foundations of computation.
+                </p>
+
+                <p>
+                    I enjoy approaching problems from first
+                    principles, understanding the underlying
+                    ideas and translating them into practical
+                    engineering solutions.
+                </p>
+
+            </article>
+
+
+            <!-- EDUCATION -->
+
+            <article class="about-card">
+
+            <span class="about-card-label">
+                EDUCATION
+            </span>
+
+                <h3>Academic Background</h3>
+
+                <p class="about-highlight">
+                    B.Tech · 2024–2028
+                </p>
+
+                <p>
+                    Computer Science & Engineering
+                    <br>
+                    Specialisation in AI & ML
+                </p>
+
+                <p>
+                    Manipal University Jaipur
+                    <br>
+                    Jaipur, Rajasthan
+                </p>
+
+            </article>
+
+
+            <!-- ACHIEVEMENTS -->
+
+            <article class="about-card">
+
+            <span class="about-card-label">
+                MILESTONES
+            </span>
+
+                <h3>Competitions & Achievements</h3>
+
+                <ul class="about-achievements">
+
+                    <li>
+                        <strong>Winner</strong>
+                        <span>MUJ Hax4.0 · 2025</span>
+                    </li>
+
+                    <li>
+                        <strong>Runner-up</strong>
+                        <span>MUJ Hackathon · 2026</span>
+                    </li>
+
+                    <li>
+                        <strong>Semifinalist</strong>
+                        <span>Smart India Hackathon · 2025</span>
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </div>
+
+    </section>
 
     <!-- =====================================
          KNOWLEDGE & EXPLORATION
@@ -608,7 +899,7 @@
 
     <section class="content-section knowledge-section" id="knowledge">
 
-        <p class="section-label">03 / FOUNDATIONS</p>
+        <p class="section-label">05 / FOUNDATIONS</p>
 
         <h2>Knowledge & Exploration</h2>
 

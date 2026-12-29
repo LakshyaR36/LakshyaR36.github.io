@@ -3185,9 +3185,27 @@ console.log("Dynamic sunset scroll controller initialised.");
    16. RENDER FUNCTION
 ========================================= */
 
+// Track whether the initial scene reveal has been scheduled.
+let sceneRevealScheduled = false;
+
+
 function render() {
 
+    // Render the complete Three.js environment.
     composer.render();
+
+    // Reveal the canvas only after its first render.
+    if (!sceneRevealScheduled) {
+
+        sceneRevealScheduled = true;
+
+        requestAnimationFrame(() => {
+
+            container.classList.add("is-ready");
+
+        });
+
+    }
 
 }
 

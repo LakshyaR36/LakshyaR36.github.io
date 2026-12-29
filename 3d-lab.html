@@ -5,16 +5,31 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <link
+            rel="icon"
+            type="image/svg+xml"
+            href="assets/icons/favicon.svg"
+    >
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
 
     <meta name="theme-color" content="#090b16">
+
+    <meta
+            name="description"
+            content="An experimental 3D sunset environment built with Three.js and procedural graphics."
+    >
 
     <title>3D Sunset Lab | Lakshya</title>
 
     <link rel="stylesheet" href="css/3d-lab.css">
 
+
     <!-- Three.js module imports -->
+
     <script type="importmap">
         {
             "imports": {
@@ -24,21 +39,33 @@
         }
     </script>
 
-    <script type="module" src="js/3d-lab.js"></script>
+    <script
+            type="module"
+            src="js/3d-lab.js"
+    ></script>
 
 </head>
+
 
 <body>
 
 <main class="lab-page">
 
-    <!-- WebGL canvas mounts here -->
-    <div id="scene-container"
-         aria-label="Interactive 3D sunset environment">
-    </div>
+    <!-- =====================================
+         FIXED WEBGL ENVIRONMENT
+    ====================================== -->
 
-    <!-- Interface overlay -->
-    <section class="lab-overlay">
+    <div
+            id="scene-container"
+            aria-label="Interactive 3D sunset environment"
+    ></div>
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="lab-overlay" id="home">
 
         <a href="index.html" class="back-link">
             ← BACK TO PORTFOLIO
@@ -60,16 +87,139 @@
         </p>
 
         <div class="renderer-status">
+
             <span class="status-indicator"></span>
+
             <span id="renderer-status">
-                    Initialising rendering engine...
-                </span>
+                Initialising rendering engine...
+            </span>
+
         </div>
 
     </section>
 
+
+    <!-- =====================================
+         SECTION 01 — PROCEDURAL TERRAIN
+    ====================================== -->
+
+    <section class="scroll-section scroll-section--terrain">
+
+        <div class="section-inner">
+
+            <p class="section-index">
+                01 / PROCEDURAL MODELLING
+            </p>
+
+            <h2>
+                A landscape<br>
+                built from mathematics.
+            </h2>
+
+            <p>
+                Every mountain begins with a mathematical
+                function. Gaussian peaks, fractal noise
+                and generated geometry combine to create
+                an evolving procedural landscape.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SECTION 02 — TWILIGHT
+    ====================================== -->
+
+    <section class="scroll-section scroll-section--twilight">
+
+        <div class="section-inner">
+
+            <p class="section-index">
+                02 / LIGHT & ATMOSPHERE
+            </p>
+
+            <h2>
+                Where light<br>
+                shapes the world.
+            </h2>
+
+            <p>
+                Emissive materials, precomputed
+                illumination, atmospheric fog and
+                cinematic post-processing establish
+                the visual character of the environment.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SECTION 03 — REFLECTIONS
+    ====================================== -->
+
+    <section class="scroll-section scroll-section--night">
+
+        <div class="section-inner">
+
+            <p class="section-index">
+                03 / REAL-TIME RENDERING
+            </p>
+
+            <h2>
+                Another world<br>
+                beneath the surface.
+            </h2>
+
+            <p>
+                Real-time planar reflections and
+                procedural surface materials extend
+                the landscape beyond the mountain range.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SECTION 04 — MIDNIGHT
+    ====================================== -->
+
+    <section class="scroll-section scroll-section--midnight">
+
+        <div class="section-inner">
+
+            <p class="section-index">
+                04 / THE NEXT HORIZON
+            </p>
+
+            <h2>
+                From sunset<br>
+                to the stars.
+            </h2>
+
+            <p>
+                The next stage: connecting the entire
+                3D environment to scroll progress,
+                transforming the landscape from sunset
+                into midnight.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FIXED FOOTER
+    ====================================== -->
+
     <div class="lab-footer">
-        MILESTONE 11 / 3D RENDERING FOUNDATION
+        MILESTONE 15 / DYNAMIC 3D SUNSET ENGINE
     </div>
 
 </main>
