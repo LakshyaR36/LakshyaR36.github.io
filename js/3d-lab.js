@@ -489,8 +489,228 @@ function createStarField() {
 // Generate the star field once.
 
 const starField = createStarField();
+/* =========================================
+   21. ATMOSPHERIC PARTICLE SYSTEM
+========================================= */
+
+// Atmospheric particle colour palette.
+
+const atmosphericDayColor = new THREE.Color("#B87A72");
+
+const atmosphericNightColor = new THREE.Color("#7183A8");
 
 
+function createAtmosphericParticles() {
+
+    const particleCount = 1500;
+
+    const positions = new Float32Array(
+        particleCount * 3
+    );
+
+
+    // Distribute particles throughout the landscape.
+
+    for (let i = 0; i < particleCount; i++) {
+
+        const x = THREE.MathUtils.randFloat(-13, 13);
+
+        const y = THREE.MathUtils.randFloat(0.0, 1.3);
+
+        const z = THREE.MathUtils.randFloat(-2, 10);
+
+        positions[i * 3] = x;
+
+        positions[i * 3 + 1] = y;
+
+        positions[i * 3 + 2] = z;
+
+    }
+
+
+    // Preserve original positions.
+
+    const basePositions = positions.slice();
+
+
+    // =========================================
+    // INDIVIDUAL PARTICLE MOTION DATA
+    // =========================================
+
+    const particleMotion = [];
+
+    for (let i = 0; i < particleCount; i++) {
+
+        particleMotion.push({
+
+            phase: Math.random() * Math.PI * 2,
+
+            speed: THREE.MathUtils.randFloat(0.18, 0.42),
+
+            driftX: THREE.MathUtils.randFloat(0.045, 0.12),
+
+            driftY: THREE.MathUtils.randFloat(0.012, 0.035),
+
+            driftZ: THREE.MathUtils.randFloat(0.035, 0.09)
+
+        });
+
+    }
+
+
+    // =========================================
+    // CREATE PARTICLE GEOMETRY
+    // =========================================
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(positions, 3)
+    );
+
+
+    // =========================================
+    // CREATE PARTICLE MATERIAL
+    // =========================================
+
+    const material = new THREE.PointsMaterial({
+
+        color: atmosphericDayColor,
+
+        size: 0.045,
+
+        sizeAttenuation: true,
+
+        transparent: true,
+
+        opacity: 0.20,
+
+        depthWrite: false,
+
+        depthTest: true,
+
+        blending: THREE.NormalBlending,
+
+        fog: true,
+
+        toneMapped: false
+
+    });
+
+
+    // =========================================
+    // CREATE PARTICLE SYSTEM
+    // =========================================
+
+    const particles = new THREE.Points(
+        geometry,
+        material
+    );
+
+
+    // Store motion data.
+
+    particles.userData.basePositions = basePositions;
+
+    particles.userData.motion = particleMotion;
+
+    particles.userData.particleCount = particleCount;
+
+
+    particles.name = "AtmosphericParticles";
+
+    particles.frustumCulled = false;
+
+
+    scene.add(particles);
+
+
+    console.log("Atmospheric particle system generated:", {
+        particleCount,
+        particleSize: 0.045,
+        opacity: 0.20
+    });
+
+
+    return particles;
+
+}
+
+
+// Create atmospheric particles exactly once.
+
+const atmosphericParticles = createAtmosphericParticles();
+
+
+// =========================================
+// UPDATE ATMOSPHERIC PARTICLES
+// =========================================
+
+function updateAtmosphericParticles(elapsedTime) {
+
+    const positionAttribute =
+        atmosphericParticles.geometry.attributes.position;
+
+    const basePositions =
+        atmosphericParticles.userData.basePositions;
+
+    const motion =
+        atmosphericParticles.userData.motion;
+
+
+    const activeParticleCount = Math.min(
+        motion.length,
+        atmosphericParticles.geometry.drawRange.count
+    );
+
+    for (let i = 0; i < activeParticleCount; i++) {
+
+        const index = i * 3;
+
+        const particle = motion[i];
+
+        const time =
+            elapsedTime * particle.speed + particle.phase;
+
+
+        // Horizontal drifting.
+
+        const x =
+            basePositions[index] +
+            Math.sin(time) * particle.driftX;
+
+
+        // Vertical floating.
+
+        const y =
+            basePositions[index + 1] +
+            Math.cos(time * 0.8) * particle.driftY;
+
+
+        // Depth movement.
+
+        const z =
+            basePositions[index + 2] +
+            Math.sin(time * 0.65 + particle.phase) *
+            particle.driftZ;
+
+
+        positionAttribute.setXYZ(
+            i,
+            x,
+            y,
+            z
+        );
+
+    }
+
+
+    // Update GPU buffer.
+
+    positionAttribute.needsUpdate = true;
+
+}
 
 /* =========================================
    04. CREATE THE CAMERA
@@ -2018,6 +2238,11 @@ sunLight.position.copy(sun.position);
 
 scene.add(sunLight);
 
+// Subtle cool fill light for the night environment.
+const nightFillLight = new THREE.DirectionalLight("#849BC5", 0);
+nightFillLight.position.set(-7, 6, -5);
+
+scene.add(nightFillLight);
 
 /* =========================================
    15. PLANAR WATER REFLECTION
@@ -2747,6 +2972,37 @@ function updateSunsetFromScroll() {
 
     updateStarField(easedProgress);
 
+    // =========================================
+    // DYNAMIC ATMOSPHERIC PARTICLES
+    // =========================================
+
+    // Transition particle colour with the atmosphere.
+
+    atmosphericParticles.material.color.copy(
+        atmosphericDayColor
+    ).lerp(
+        atmosphericNightColor,
+        easedProgress
+    );
+
+
+    // Gradually reduce particle visibility at night.
+
+    atmosphericParticles.material.opacity = lerp(
+        0.20,
+        0.075,
+        easedProgress
+    );
+
+    // Gradually reduce visible particle density toward midnight.
+    const totalParticles = atmosphericParticles.userData.particleCount;
+
+    const visibleParticleCount = Math.floor(
+        lerp(totalParticles, totalParticles * 0.6, easedProgress)
+    );
+
+    atmosphericParticles.geometry.setDrawRange(0, visibleParticleCount);
+
 
 
     /* =========================================
@@ -2805,6 +3061,12 @@ function updateSunsetFromScroll() {
     sunLight.intensity = lerp(
         24,
         0.5,
+        easedProgress
+    );
+    // Gradually introduce cool moonlight toward midnight.
+    nightFillLight.intensity = lerp(
+        0,
+        0.35,
         easedProgress
     );
 
@@ -2992,6 +3254,9 @@ function animateWater(timestamp) {
     reflectiveWater.material.uniforms.uTime.value =
         waterElapsedTime * 1.2;
 
+        // Animate atmospheric dust particles.
+
+        updateAtmosphericParticles(waterElapsedTime);
 
     // Render the complete post-processing pipeline.
 
